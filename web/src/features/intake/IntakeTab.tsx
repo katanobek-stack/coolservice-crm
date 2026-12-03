@@ -44,12 +44,21 @@ function chamberSummary(c?: { length?: number; width?: number; height?: number }
 function PhotoField({ photo, onPick, onClear }: { photo: string; onPick: (url: string, path: string) => void; onClear: () => void }) {
   return (
     <FormGroup label="Фото">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         {photo && <img src={photo} alt="" style={{ width: 56, height: 56, borderRadius: 10, objectFit: "cover", border: "1px solid var(--border)" }} />}
         <InlinePhotoButton
           folder="intake"
           capture="environment"
           label={photo ? "Заменить фото" : "Сделать фото"}
+          onUploaded={async (photos) => {
+            const p = photos[0];
+            if (p) onPick(p.url ?? "", p.path ?? "");
+          }}
+        />
+        <InlinePhotoButton
+          folder="intake"
+          label="Из галереи"
+          multiple={false}
           onUploaded={async (photos) => {
             const p = photos[0];
             if (p) onPick(p.url ?? "", p.path ?? "");
