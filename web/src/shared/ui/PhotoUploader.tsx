@@ -100,11 +100,13 @@ export function InlinePhotoButton({
   folder = "photos",
   label = "Фото",
   capture,
+  multiple = !capture,
 }: {
   onUploaded: (photos: PhotoData[]) => Promise<void>;
   folder?:    string;
   label?:     string;
   capture?:   "environment" | "user";
+  multiple?:  boolean;
 }) {
   const inputRef                   = useRef<HTMLInputElement>(null);
   const [uploading, setUploading]  = useState(false);
@@ -135,7 +137,7 @@ export function InlinePhotoButton({
         ref={inputRef}
         type="file"
         accept="image/*"
-        multiple={!capture}
+        multiple={multiple}
         {...(capture ? { capture } : {})}
         className="hidden"
         onChange={handleChange}
